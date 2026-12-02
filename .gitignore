@@ -1,0 +1,7 @@
+# Material de referencia local
+*.[pP][dD][fF]
+
+# Archivos generados al compilar
+*.exe
+*.o
+*.obj
