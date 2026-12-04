@@ -1,5 +1,4 @@
 #include "ventana.h"
-
 #include <cstdlib>
 #include <ctime>
 
@@ -7,7 +6,6 @@
 int main() {
     // Se usa la hora como semilla una sola vez, al iniciar el programa.
     std::srand(static_cast<unsigned int>(std::time(nullptr)));
-
     puzzle8::Ventana ventana;
     return ventana.ejecutar();
 }

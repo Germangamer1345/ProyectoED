@@ -1,34 +1,32 @@
-# Propuesta de alcance del 8-puzzle
+# Alcance y reglas del 8-puzzle
 
-Borrador para revisar con el profesor. Las reglas de dificultad y puntuación quedan por confirmar.
+## Tablero
 
-## Reglas comunes
+La cuadrícula tiene tres filas y tres columnas, con fichas del 1 al 8 y un hueco. Cada movimiento desplaza una sola ficha al hueco. La ficha debe compartir un lado con él. Para capturar una configuración se escribe del 0 al 8 por filas, una vez cada dígito. El 0 representa el hueco.
 
-- El tablero tiene 3 filas y 3 columnas, con fichas del 1 al 8 y un espacio libre.
-- Una ficha se desliza al espacio libre si comparte un lado con él. Cada deslizamiento cuesta un movimiento.
-- Para capturar un tablero, el espacio libre se introduce como `0`. El programa valida que los números del `0` al `8` aparezcan una sola vez.
+## Modos
 
-## Modos de juego
-
-| Modo | Operación prevista |
+| Modo | Operación |
 | --- | --- |
-| Manual | El jugador desliza fichas con clic hasta alcanzar `1 2 3 / 4 5 6 / 7 8 0`. Puede generar una nueva partida aleatoria y pedir una sugerencia que indique qué ficha mover. |
-| Inteligente | El usuario puede generar el inicio aleatoriamente o capturarlo, e introduce el tablero meta. El programa muestra la secuencia de movimientos con un botón **Siguiente**. Si la meta es inalcanzable, muestra un aviso. |
+| Manual | El jugador hace clic en las fichas hasta alcanzar `1 2 3 / 4 5 6 / 7 8 0`. Puede generar una partida nueva o pedir una pista. La pista resalta la ficha sugerida y espera la decisión del jugador. Solo los movimientos válidos aumentan el contador. |
+| Inteligente | El usuario define la meta y elige un inicio aleatorio o capturado. Si existe solución, puede recorrer la ruta con **Siguiente** y **Anterior**. Si el inicio ya coincide con la meta, la solución tiene cero movimientos. Si la meta es inalcanzable, el juego avisa y deja corregir las capturas. |
 
-## Niveles propuestos
+## Niveles
 
-Los niveles se aplican a los tableros aleatorios. En el modo inteligente se genera el tablero a partir de la meta elegida.
-
-| Nivel | Generación propuesta | Puntos por completar en modo manual |
+| Nivel | Generación de tableros aleatorios | Puntos por completar el modo manual |
 | --- | --- | ---: |
-| Básico | Se parte de la meta y se hacen 8 movimientos legales. Se vuelve a mezclar si el tablero termina en la meta. | 10 |
-| Avanzado | Se parte de la meta y se hacen 18 movimientos legales. Se repite la mezcla hasta obtener una distancia Manhattan de al menos 10. | 20 |
+| Básico | Ocho desplazamientos legales desde la meta. Se repite la mezcla si regresa a la configuración resuelta. | 10 |
+| Avanzado | Dieciocho desplazamientos legales desde la meta. Se repite si la suma de distancias Manhattan es menor que diez. | 20 |
 
-La distancia Manhattan se calcula sumando, para cada ficha numerada, sus distancias horizontal y vertical a la meta. Sirve como cota inferior para diferenciar el nivel avanzado.
+Ambos niveles evitan deshacer de inmediato la última jugada de la mezcla. La mezcla básica siempre tiene una solución de hasta ocho movimientos. La avanzada requiere al menos diez. En el modo inteligente el nivel se aplica al inicio aleatorio, tomando como referencia la meta que se capturó.
 
-## Pistas, solución y registro
+Como referencias, [Fifteen de Simon Tatham](https://www.chiark.greenend.org.uk/~sgtatham/puzzles/doc/fifteen.html) permite cambiar el ancho y el alto, y [Taquin de GNOME](https://mail.gnome.org/archives/commits-list/2019-December/msg04134.html) distingue tamaños de 3 × 3, 4 × 4 y 5 × 5. Este proyecto conserva el tablero de 3 × 3 en ambos niveles y ajusta la dificultad mediante la mezcla.
 
-- La pista usa A* con Manhattan y un límite de profundidad. Si no llega a la meta dentro del límite, sugiere el primer movimiento del camino al estado encontrado con menor distancia Manhattan.
-- El modo inteligente comprueba primero si el inicio y la meta son compatibles. Para una pareja resoluble, A* reconstruye la ruta completa a partir de los nodos padre.
-- Cada partida manual completada registra el alias, los puntos y la fecha en un archivo local. El reporte suma los puntos por alias y ordena los totales de mayor a menor.
-- Se contemplan efectos al mover una ficha y al completar la partida.
+## Búsqueda, puntuaciones y sonidos
+
+- La pista usa A* con distancia Manhattan y una profundidad máxima de diez jugadas. Si encuentra la meta, recomienda el primer paso de la ruta. En otro caso, toma el primer paso hacia el estado explorado con menor distancia Manhattan y usa la longitud de la ruta para desempatar.
+- La solución completa comprueba primero la paridad de inversiones. Cuando el inicio y la meta son compatibles, A* explora hasta encontrar la ruta mínima y la reconstruye siguiendo los nodos padre.
+- Al completar una partida manual, el jugador puede guardar los puntos con su alias. Cada registro conserva el alias, los puntos y la fecha local. El reporte suma las partidas del mismo alias y ordena los totales de mayor a menor. En caso de empate, ordena por alias.
+- Hay efectos breves para movimientos válidos y al completar una partida. El sonido se puede desactivar desde la ventana.
+
+La autorización del alcance corresponde al profesor. Las reglas de esta versión siguen la propuesta del proyecto.
